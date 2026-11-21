@@ -1,0 +1,310 @@
+/* =========================================================
+   interactions.css  (imported AFTER App.css so it overrides)
+   - hover / tilt motion
+   - anchor-scroll fixes
+   - mobile menu
+   - small layout fixes
+========================================================= */
+
+/* ---------- Anchor scrolling fix ----------
+   overflow:hidden turns .website into a scroll container, which can
+   break #anchor jumps. "clip" hides the overflow without doing that. */
+.website {
+  overflow: visible;
+  overflow-x: clip;
+}
+
+section[id],
+main {
+  scroll-margin-top: 20px;
+}
+
+/* ---------- Cursor-follow tilt cards ----------
+   JS sets --rx / --ry while the mouse moves over a ".tilt" element. */
+.tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
+  --rot: 0deg;
+  transform: perspective(900px) rotate(var(--rot))
+    rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s ease;
+  will-change: transform;
+}
+
+.tilt:hover {
+  --lift: -8px;
+  transition:
+    transform 0.12s ease-out,
+    box-shadow 0.45s ease;
+  box-shadow: 0 22px 45px #29272018;
+}
+
+/* the study-space preview keeps its slight resting rotation */
+.study-space-preview {
+  --rot: 2deg;
+  display: block;
+  cursor: pointer;
+}
+
+/* price + tool cards: cursor feedback */
+.price-card.tilt:hover {
+  border-color: #d3c9b8;
+}
+
+/* ---------- Floating chat cards: gentle hover nudge ----------
+   uses the independent "translate" property so it doesn't fight
+   the existing rotate() transforms. */
+.floating-card {
+  transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+
+.floating-card:hover {
+  translate: 0 -6px;
+  box-shadow: 0 16px 40px #29272018;
+}
+
+/* ---------- Step icons ---------- */
+.step-illustration {
+  transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.step:hover .step-illustration {
+  scale: 1.09;
+}
+
+/* ---------- Buttons ---------- */
+.primary-button,
+.secondary-button,
+.nav-cta,
+.cta-button {
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.nav-cta:hover,
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px #29272022;
+}
+
+.primary-button:active,
+.secondary-button:active,
+.nav-cta:active,
+.cta-button:active {
+  transform: translateY(0);
+}
+
+/* the links inside feature cards (now real <a> tags) */
+.ai-preview,
+.whatsapp-preview {
+  transition: background 0.2s ease;
+}
+
+.ai-preview:hover,
+.whatsapp-preview:hover {
+  background: #ffffffb0;
+}
+
+/* ---------- Hero chat: stop the focus card covering the input ---------- */
+.hero-visual {
+  min-height: 560px;
+}
+
+.focus-card {
+  bottom: 0;
+  left: 10px;
+}
+
+/* ---------- Mobile menu ---------- */
+.navbar {
+  position: relative;
+}
+
+.mobile-menu {
+  color: var(--dark);
+}
+
+.mobile-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 6% 22px;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 18px 30px #2927200d;
+}
+
+.mobile-nav a {
+  padding: 12px 4px;
+  font-size: 14px;
+  color: #4a463d;
+}
+
+.mobile-nav .mobile-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 14px;
+  border-radius: 30px;
+  background: var(--dark);
+  color: white;
+  font-weight: 700;
+}
+
+/* nav-cta / nav-links are hidden on mobile in App.css; the panel replaces them */
+@media (min-width: 701px) {
+  .mobile-nav {
+    display: none;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tilt,
+  .tilt:hover,
+  .floating-card,
+  .floating-card:hover,
+  .step-illustration,
+  .step:hover .step-illustration {
+    transition: none;
+    scale: none;
+    translate: none;
+  }
+
+  .tilt:hover {
+    --lift: 0px;
+  }
+}
+
+/* =========================================================
+   COMMANDS SECTION
+========================================================= */
+.commands-section {
+  padding: 100px 8%;
+  background: #f0ebe2;
+}
+
+.commands-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.command-group {
+  padding: 26px;
+  border-radius: 24px;
+}
+
+.command-pink { background: var(--pink); }
+.command-green { background: var(--green); }
+.command-yellow { background: var(--yellow); }
+.command-blue { background: var(--blue); }
+
+.command-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.command-group-head h3 {
+  margin: 0;
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.command-group-head span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #ffffff70;
+}
+
+.command-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.command-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(130px, 38%) 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #ffffff75;
+  text-align: left;
+  color: inherit;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.command-item:hover {
+  background: #ffffffc0;
+  transform: translateX(3px);
+}
+
+.command-item code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.command-item span {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #5f5b51;
+}
+
+.command-item svg {
+  opacity: 0.45;
+}
+
+.command-item em {
+  font-style: normal;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: #4d7a43;
+}
+
+.commands-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 34px;
+}
+
+@media (max-width: 1000px) {
+  .commands-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .commands-section { padding: 75px 6%; }
+  .command-item {
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+  }
+  .command-item span { grid-column: 1; grid-row: 2; }
+  .command-item svg,
+  .command-item em { grid-column: 2; grid-row: 1; }
+}
