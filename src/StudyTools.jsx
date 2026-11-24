@@ -16,30 +16,7 @@ const DEFAULT_SUBJECTS = [
   "Data Structures",
 ];
 
-const IDLE_LINES = [
-  "Hi! Ready when you are.",
-  "Small steps still count.",
-  "Pick one thing. Just one.",
-  "Water first, then notes?",
-  "You've got this!",
-];
-const FOCUS_LINES = [
-  "Deep breaths. You're doing great.",
-  "Phone away, eyes on the page.",
-  "Almost there. Keep going!",
-  "One topic at a time.",
-];
-const BREAK_LINES = [
-  "Stretch! Sip some water.",
-  "Look away from the screen for a bit.",
-  "Breathe in. Breathe out.",
-];
-const DONE_LINES = [
-  "Everything's ticked off! Proud of you.",
-  "All done. Treat yourself!",
-];
 
-const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const pad = (n) => String(n).padStart(2, "0");
 
 /* ---------- localStorage helpers (can throw in private mode) ---------- */
@@ -127,62 +104,6 @@ function Pomodoro({ timer }) {
       <div className="pomo-sessions">
         Sessions today: <strong>{sessions}</strong>
       </div>
-    </div>
-  );
-}
-
-/* =========================================================
-   Study buddy mascot (reacts to the timer + planner)
-========================================================= */
-function Buddy({ mood }) {
-  const [line, setLine] = useState(() => pick(IDLE_LINES));
-  const [bump, setBump] = useState(0);
-
-  const pool =
-    mood === "focus"
-      ? FOCUS_LINES
-      : mood === "break"
-      ? BREAK_LINES
-      : mood === "done"
-      ? DONE_LINES
-      : IDLE_LINES;
-
-  // new message whenever the mood changes
-  useEffect(() => {
-    setLine(pick(pool));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mood]);
-
-  const face = {
-    idle: "૮ ˶ᵔ ᵕ ᵔ˶ ა",
-    focus: "૮ ˶•̀ᴗ•́˶ ა",
-    break: "૮ ˶- ᵕ -˶ ა",
-    done: "૮ ˶ᵔ ▽ ᵔ˶ ა",
-  }[mood];
-
-  const talk = () => {
-    setBump((b) => b + 1);
-    setLine((prev) => {
-      const options = pool.filter((l) => l !== prev);
-      return pick(options.length ? options : pool);
-    });
-  };
-
-  return (
-    <div className="studio-card studio-pink">
-      <div className="studio-head">
-        <span className="studio-emoji">🧸</span>
-        <h3>Your study buddy</h3>
-      </div>
-      <p className="studio-sub">
-        A tiny mascot cheering you on through your sessions.
-      </p>
-
-      <button type="button" className="buddy" onClick={talk} aria-label="Talk to your study buddy">
-        <span key={bump} className="buddy-face">{face}</span>
-      </button>
-      <div className="buddy-bubble" aria-live="polite">{line}</div>
-      <small className="buddy-hint">tap me for a new message</small>
     </div>
   );
 }
@@ -511,19 +432,10 @@ export default function StudyTools() {
     },
   };
 
-  const allDone = tasks.length > 0 && tasks.every((t) => t.done);
-  const mood = allDone
-    ? "done"
-    : running
-    ? mode === "focus"
-      ? "focus"
-      : "break"
-    : "idle";
 
   return (
     <div className="studio-grid">
       <Pomodoro timer={timer} />
-      <Buddy mood={mood} />
       <Planner tasks={tasks} setTasks={setTasks} />
       <Roulette />
     </div>

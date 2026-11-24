@@ -3,7 +3,7 @@
 ========================================================= */
 .studio-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
 
@@ -164,57 +164,6 @@
   text-align: center;
   font-size: 11px;
   color: #5f5b51;
-}
-
-/* ---------- Study buddy ---------- */
-.buddy {
-  align-self: center;
-  margin: 10px 0 14px;
-  padding: 22px 30px;
-  border: 0;
-  border-radius: 28px;
-  background: #ffffff70;
-  cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.buddy:hover {
-  background: #ffffffa0;
-  transform: scale(1.04);
-}
-
-.buddy-face {
-  display: inline-block;
-  font-size: 40px;
-  color: var(--dark);
-  animation: buddy-hop 0.55s ease;
-}
-
-@keyframes buddy-hop {
-  0% { transform: translateY(0) rotate(0); }
-  35% { transform: translateY(-16px) rotate(-6deg); }
-  70% { transform: translateY(0) rotate(5deg); }
-  100% { transform: translateY(0) rotate(0); }
-}
-
-.buddy-bubble {
-  align-self: center;
-  max-width: 280px;
-  padding: 13px 18px;
-  border-radius: 18px;
-  background: white;
-  font-size: 12px;
-  line-height: 1.6;
-  text-align: center;
-}
-
-.buddy-hint {
-  margin-top: auto;
-  padding-top: 16px;
-  text-align: center;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 9px;
-  color: #7c6b76;
 }
 
 /* ---------- Planner + shared input row ---------- */
@@ -413,7 +362,7 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 800px) {
+@media (max-width: 1000px) {
   .studio-grid {
     grid-template-columns: 1fr;
   }
@@ -429,14 +378,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .studio-card,
-  .buddy,
   .studio-btn,
   .ring-fg,
   .plan-bar span {
     transition: none;
   }
 
-  .buddy-face {
-    animation: none;
-  }
 }

@@ -11,17 +11,74 @@ import {
   Menu,
   X,
   Copy,
+  Gift,
 } from "lucide-react";
 import "./App.css";
 import "./interactions.css";
-import StudyTools from "./ StudyTools.jsx";
-
-/* ---------- WhatsApp ---------- */
-const WA_NUMBER = "917795431177"; // +91 77954 31177
-const wa = (text = "Hi Yukshya!") =>
-  `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+import StudyTools from "./StudyTools";
+import {
+  wa,
+  Updates,
+  Security,
+  Referral,
+  Faq,
+  Connect,
+  Policies,
+} from "./Sections";
 
 const waProps = { target: "_blank", rel: "noreferrer" };
+
+
+/* ---------- Plans (same features, only duration differs) ---------- */
+const PLAN_FEATURES = [
+  "Every feature, no limits",
+  "Unlimited saves & AI Q&A",
+  "Photo → PDF & categories",
+];
+
+const PLANS = [
+  {
+    tag: "JUST TRYING IT OUT",
+    name: "Free trial",
+    tier: "7 days · no card needed",
+    price: "0",
+    blurb: "Every feature unlocked for a full week. Pick a plan only when it ends.",
+    perks: ["Every feature unlocked", "No credit card", "Nothing charged automatically"],
+    cta: "Get started",
+    msg: "Hi Yukshya! I'd like to start the 7-day free trial.",
+  },
+  {
+    tag: "YOUR STUDY COMPANION",
+    name: "30 days",
+    tier: "Blue Access · Seeker",
+    price: "19",
+    blurb: "One month of organised studying.",
+    perks: [...PLAN_FEATURES, "Best for trying a full month"],
+    cta: "Start with Blue",
+    msg: "Hi Yukshya! I'd like the Blue plan (30 days, ₹19).",
+    featured: "MOST FLEXIBLE",
+  },
+  {
+    tag: "STUDY FOR THE LONG RUN",
+    name: "90 days",
+    tier: "Gray Access · Scholar",
+    price: "39",
+    blurb: "A full semester, with one less thing to worry about.",
+    perks: [...PLAN_FEATURES, "Covers you through exams"],
+    cta: "Get Gray",
+    msg: "Hi Yukshya! I'd like the Gray plan (90 days, ₹39).",
+  },
+  {
+    tag: "THE BEST VALUE",
+    name: "120 days",
+    tier: "Black Access · Sage",
+    price: "49",
+    blurb: "Four months of study organisation.",
+    perks: [...PLAN_FEATURES, "Longest stretch, fewest renewals"],
+    cta: "Get Black",
+    msg: "Hi Yukshya! I'd like the Black plan (120 days, ₹49).",
+  },
+];
 
 /* ---------- Bot commands (26) ---------- */
 const COMMAND_GROUPS = [
@@ -147,7 +204,9 @@ function App() {
           <a href="#commands">Commands</a>
           <a href="#how">How it works</a>
           <a href="#focus">Study space</a>
+          <a href="#security">Security</a>
           <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
         </div>
 
         <a
@@ -173,7 +232,9 @@ function App() {
             <a href="#commands" onClick={closeMenu}>Commands</a>
             <a href="#how" onClick={closeMenu}>How it works</a>
             <a href="#focus" onClick={closeMenu}>Study space</a>
+            <a href="#security" onClick={closeMenu}>Security</a>
             <a href="#pricing" onClick={closeMenu}>Pricing</a>
+            <a href="#faq" onClick={closeMenu}>FAQ</a>
             <a
               href={wa("Hi Yukshya! I'd like to try it.")}
               className="mobile-nav-cta"
@@ -344,6 +405,11 @@ function App() {
             <Sparkles size={17} />
             <span>Made for student life</span>
           </div>
+          <div className="trust-divider"></div>
+          <div className="trust-item">
+            <Gift size={17} />
+            <span>7 days free</span>
+          </div>
         </section>
 
         {/* FEATURES */}
@@ -508,6 +574,8 @@ function App() {
           </div>
         </section>
 
+        <Updates />
+
         {/* HOW IT WORKS */}
         <section className="how-section" id="how">
           <div className="how-heading">
@@ -631,73 +699,65 @@ function App() {
           <StudyTools />
         </section>
 
+        <Security />
+
         {/* PRICING */}
         <section className="pricing-section" id="pricing">
           <div className="eyebrow">SIMPLE &amp; STUDENT-FRIENDLY</div>
           <h2>More studying.<br /><span>Less spending.</span></h2>
           <p className="pricing-description">
-            Start with your free trial. Pick a plan when you're ready.
+            Start with a 7-day free trial. Pick a plan when you're ready, from just ₹19.
           </p>
 
           <div className="pricing-cards">
-            <div className="price-card tilt">
-              <small>JUST TRYING IT OUT</small>
-              <h3>Free trial</h3>
-              <div className="price">₹0</div>
-              <p>7 days to explore Yukshya.</p>
-              <a
-                href={wa("Hi Yukshya! I'd like to start the 7-day free trial.")}
-                className="secondary-button"
-                {...waProps}
+            {PLANS.map((p) => (
+              <div
+                key={p.name}
+                className={`price-card tilt ${p.featured ? "price-featured" : ""}`}
               >
-                Get started <ArrowUpRight size={16} />
-              </a>
-            </div>
+                {p.featured && <div className="popular-tag">{p.featured}</div>}
+                <small>{p.tag}</small>
+                <h3>{p.name}</h3>
+                <div className="price-tier">{p.tier}</div>
+                <div className="price">
+                  ₹{p.price}
+                </div>
+                <p>{p.blurb}</p>
+                <ul className="price-features">
+                  {p.perks.map((perk) => (
+                    <li key={perk}>
+                      <Check size={13} /> {perk}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={wa(p.msg)}
+                  className={p.featured ? "primary-button" : "secondary-button"}
+                  {...waProps}
+                >
+                  {p.cta} <ArrowUpRight size={16} />
+                </a>
+              </div>
+            ))}
+          </div>
 
-            <div className="price-card price-featured tilt">
-              <div className="popular-tag">MOST FLEXIBLE</div>
-              <small>YOUR STUDY COMPANION</small>
-              <h3>30 days</h3>
-              <div className="price">₹19</div>
-              <p>One month of organised studying.</p>
-              <a
-                href={wa("Hi Yukshya! I'd like the 30-day plan (₹19).")}
-                className="primary-button"
-                {...waProps}
-              >
-                Choose plan <ArrowUpRight size={16} />
-              </a>
-            </div>
-
-            <div className="price-card tilt">
-              <small>STUDY FOR THE LONG RUN</small>
-              <h3>90 days</h3>
-              <div className="price">₹39</div>
-              <p>Three months. One less thing to worry about.</p>
-              <a
-                href={wa("Hi Yukshya! I'd like the 90-day plan (₹39).")}
-                className="secondary-button"
-                {...waProps}
-              >
-                Choose plan <ArrowUpRight size={16} />
-              </a>
-            </div>
-
-            <div className="price-card tilt">
-              <small>THE BEST VALUE</small>
-              <h3>120 days</h3>
-              <div className="price">₹49</div>
-              <p>Four months of study organisation.</p>
-              <a
-                href={wa("Hi Yukshya! I'd like the 120-day plan (₹49).")}
-                className="secondary-button"
-                {...waProps}
-              >
-                Choose plan <ArrowUpRight size={16} />
-              </a>
-            </div>
+          <p className="pricing-footnote">
+            Same features in every plan. Only the duration changes. Renew any
+            time and new days are added to whatever you have left. Pay by
+            card, UPI or netbanking through Razorpay.
+          </p>
+          <div className="pricing-gift">
+            <Gift size={16} />
+            <span>
+              <strong>Refer one friend and you both get 7 free days.</strong>
+            </span>
           </div>
         </section>
+
+        <Referral />
+        <Faq />
+        <Connect />
+        <Policies />
 
         {/* FINAL CTA */}
         <section className="final-cta">
@@ -720,18 +780,9 @@ function App() {
         </a>
         <span>Made for your study life. © 2026</span>
         <div className="footer-links">
-          <a
-            href="https://yykshya-website.vercel.app/#privacy-doc"
-            {...waProps}
-          >
-            Privacy
-          </a>
-          <a
-            href="https://yykshya-website.vercel.app/#terms-doc"
-            {...waProps}
-          >
-            Terms
-          </a>
+          <a href="#security">Security</a>
+          <a href="#legal">Policies</a>
+          <a href="#connect">Contact</a>
           <a href="https://www.instagram.com/yukshyabot" {...waProps}>
             Instagram ↗
           </a>
