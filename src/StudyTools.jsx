@@ -303,7 +303,7 @@ function Roulette() {
               <text
                 x={cx}
                 y={cx - r * 0.6}
-                transform={`rotate(${s.center} ${cx} ${cx}) rotate(-90 ${cx} ${cx - r * 0.6})`}
+                transform={`rotate(${s.center} ${cx} ${cx}) rotate(${s.center > 180 ? 90 : -90} ${cx} ${cx - r * 0.6})`}
                 textAnchor="middle"
                 dominantBaseline="middle"
                 className="wheel-label"
